@@ -41,36 +41,33 @@ nmap -sV -p- 192.168.0.18
   * `21/tcp` — **FTP** (`vsftpd 3.0.3`)
   * `22/tcp` — **SSH** (`OpenSSH 7.9p1 Debian 10`)
   * `80/tcp` — **HTTP** (`Apache httpd 2.4.38`)
+![image alt](https://github.com/sharah02/Vulnerable-Machine-Bluemoon/blob/ea559d02e0ae3b14db27e3ec21d1f343c1845daa/Picture2.jpg)
 
 ### 3. Web Enumeration
 Navigating to `192.168.0.18` displays a welcome page stating *"Are You Ready To Play With Me .....! THE GAME BEGINS"*. To uncover hidden paths, we run **Gobuster**:
+![image alt](https://github.com/sharah02/Vulnerable-Machine-Bluemoon/blob/ea559d02e0ae3b14db27e3ec21d1f343c1845daa/Picture3.jpg)
 
 ```bash
 gobuster dir -u http://192.168.0.18 -w /usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt
 ```
 * **Result:** Found `/hidden_text` (Status: `200`).
+![image alt](https://github.com/sharah02/Vulnerable-Machine-Bluemoon/blob/ea559d02e0ae3b14db27e3ec21d1f343c1845daa/Picture4.jpg)
 * Navigating to `http://192.168.0.18/hidden_text` shows a maintenance page with a clickable **"Thank You ..."** link.
+![image alt](https://github.com/sharah02/Vulnerable-Machine-Bluemoon/blob/ea559d02e0ae3b14db27e3ec21d1f343c1845daa/Picture5.jpg)
 * Clicking the link reveals a hidden QR code image (`http://192.168.0.18/.QR_C0d3.png`).
+![image alt](https://github.com/sharah02/Vulnerable-Machine-Bluemoon/blob/ea559d02e0ae3b14db27e3ec21d1f343c1845daa/Picture6.jpg)
 
 ### 4. Decoding the QR Code
 Using an online QR decoder (`zxing.org`), we extract the hidden text inside `.QR_C0d3.png`:
 
-```bash
-#!/bin/bash
-HOST=ip
-USER=userftp
-PASSWORD=ftpp@ssword
-ftp-inv $HOST user $USER $PASSWORD
-bye
-EOF
-```
 * **Extracted FTP Credentials:**
   * **Username:** `userftp`
   * **Password:** `ftpp@ssword`
+![image alt](https://github.com/sharah02/Vulnerable-Machine-Bluemoon/blob/ea559d02e0ae3b14db27e3ec21d1f343c1845daa/Picture7.jpg)
 
 ---
 
-## 💻 Phase 2: Gaining Access (Initial Foothold)
+## Phase 2: Gaining Access 
 
 ### 1. FTP Enumeration
 Using the credentials found in the QR code, we log into the FTP server and download the available files:
@@ -83,6 +80,7 @@ ftp> get information.txt
 ftp> get p_lists.txt
 ftp> bye
 ```
+![image alt](https://github.com/sharah02/Vulnerable-Machine-Bluemoon/blob/ea559d02e0ae3b14db27e3ec21d1f343c1845daa/Picture8.jpg)
 
 Inspecting the downloaded files on our local Kali machine:
 ```bash
@@ -91,6 +89,7 @@ cat information.txt
 > *"Hello robin ...! I'm Already Told You About Your Password Weekness. I will give a Password list. you May Choose Anyone of The Password."*
 
 This reveals a valid system username (`robin`) and a custom password wordlist (`p_lists.txt`).
+![image alt](https://github.com/sharah02/Vulnerable-Machine-Bluemoon/blob/ea559d02e0ae3b14db27e3ec21d1f343c1845daa/Picture9.jpg)
 
 ### 2. SSH Brute-Force Attack
 We use **Hydra** to brute-force the SSH login for the user `robin` using `p_lists.txt`:
