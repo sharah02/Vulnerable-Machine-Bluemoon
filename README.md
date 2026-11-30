@@ -1,4 +1,4 @@
-#VulnHub Walkthrough: BlueMoon
+# VulnHub Walkthrough: BlueMoon
 
 * **Name:** Allysha Maisarah Binti Zakaria
 * **ID:** 52215226181
@@ -8,7 +8,7 @@
 
 ---
 
-##Overview & Summary
+## Overview & Summary
 
 **BlueMoon** is a beginner-to-intermediate boot-to-root vulnerable machine hosted on VulnHub. The objective of this lab is to enumerate the target network, uncover hidden web directories and credentials, gain an initial foothold via SSH, and escalate privileges horizontally (to user `jerry`) and vertically (to `root`) using sudo misconfigurations and Docker group privileges.
 
@@ -41,6 +41,7 @@ nmap -sV -p- 192.168.0.18
   * `21/tcp` — **FTP** (`vsftpd 3.0.3`)
   * `22/tcp` — **SSH** (`OpenSSH 7.9p1 Debian 10`)
   * `80/tcp` — **HTTP** (`Apache httpd 2.4.38`)
+    
 ![image alt](https://github.com/sharah02/Vulnerable-Machine-Bluemoon/blob/ea559d02e0ae3b14db27e3ec21d1f343c1845daa/Picture2.jpg)
 
 ### 3. Web Enumeration
