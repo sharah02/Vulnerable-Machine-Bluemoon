@@ -55,6 +55,7 @@ gobuster dir -u http://192.168.0.18 -w /usr/share/wordlists/dirbuster/directory-
 ![image alt](https://github.com/sharah02/Vulnerable-Machine-Bluemoon/blob/ea559d02e0ae3b14db27e3ec21d1f343c1845daa/Picture4.jpg)
 * Navigating to `http://192.168.0.18/hidden_text` shows a maintenance page with a clickable **"Thank You ..."** link.
 ![image alt](https://github.com/sharah02/Vulnerable-Machine-Bluemoon/blob/ea559d02e0ae3b14db27e3ec21d1f343c1845daa/Picture5.jpg)
+
 * Clicking the link reveals a hidden QR code image (`http://192.168.0.18/.QR_C0d3.png`).
 ![image alt](https://github.com/sharah02/Vulnerable-Machine-Bluemoon/blob/ea559d02e0ae3b14db27e3ec21d1f343c1845daa/Picture6.jpg)
 
