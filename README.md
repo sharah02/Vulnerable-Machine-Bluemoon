@@ -92,7 +92,6 @@ cat information.txt
 
 This reveals a valid system username (`robin`) and a custom password wordlist (`p_lists.txt`).
 ![image alt](https://github.com/sharah02/Vulnerable-Machine-Bluemoon/blob/ea559d02e0ae3b14db27e3ec21d1f343c1845daa/Picture9.jpg)
-![image alt](https://github.com/sharah02/Vulnerable-Machine-Bluemoon/blob/c7fdae0898534e8a0f9231539981464a7cc1c801/Picture10.jpg)
 
 ### 2. SSH Brute-Force Attack
 We use **Hydra** to brute-force the SSH login for the user `robin` using `p_lists.txt`:
@@ -103,13 +102,14 @@ hydra -l robin -P p_lists.txt ssh://192.168.0.18
 * **Valid Credentials Found:**
   * **Username:** `robin`
   * **Password:** `k4rv3ndh4nh4ck3r`
- ![image alt](https://github.com/sharah02/Vulnerable-Machine-Bluemoon/blob/c7fdae0898534e8a0f9231539981464a7cc1c801/Picture11.jpg)
+ ![image alt](https://github.com/sharah02/Vulnerable-Machine-Bluemoon/blob/c7fdae0898534e8a0f9231539981464a7cc1c801/Picture10.jpg)
+
 
 ### 3. SSH Login & User-1 Flag
 We connect to the target via SSH and retrieve the first flag from `robin`'s home directory:
+![image alt](https://github.com/sharah02/Vulnerable-Machine-Bluemoon/blob/c7fdae0898534e8a0f9231539981464a7cc1c801/Picture11.jpg)
 
 ```bash
-ssh robin@192.168.0.18
 whoami
 ls -al
 cat user1.txt
