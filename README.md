@@ -148,6 +148,8 @@ We upgrade our shell:
 
 ```bash
 python -c 'import pty; pty.spawn("/bin/bash")'
+id
+# uid=1002(jerry) gid=1002(jerry) groups=1002(jerry),114(docker)
 ```
 ![image alt](https://github.com/sharah02/Vulnerable-Machine-Bluemoon/blob/c7fdae0898534e8a0f9231539981464a7cc1c801/Picture15.jpg)
 
@@ -155,8 +157,6 @@ python -c 'import pty; pty.spawn("/bin/bash")'
 Checking `jerry`'s group memberships reveals that `jerry` belongs to the `docker` group:
 
 ```bash
-id
-# uid=1002(jerry) gid=1002(jerry) groups=1002(jerry),114(docker)
 docker image ls
 ```
 * **Vulnerability:** Users in the `docker` group can mount the host's root filesystem (`/`) into a container (such as the available `alpine` image) and access the host machine as `root`.
@@ -177,6 +177,7 @@ cat root.txt
 ```
 * **Root Flag:** `Fl4g{r00t-H4ckTh3P14n3t0nc34g41n}`
 ![image alt](https://github.com/sharah02/Vulnerable-Machine-Bluemoon/blob/c7fdae0898534e8a0f9231539981464a7cc1c801/Picture16.jpg)
+
 ![image alt](https://github.com/sharah02/Vulnerable-Machine-Bluemoon/blob/c7fdae0898534e8a0f9231539981464a7cc1c801/Picture17.jpg)
 
 ---
